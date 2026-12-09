@@ -704,7 +704,7 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - lastLoad > CFG.REFRESH_MINUTES * 60000) load(); });
 
   applyTheme(store.get("theme", "dark"));
-  page = TITLES[(location.hash || "#overview").slice(1)] ? location.hash.slice(1) : "overview";
+  { const h0 = (location.hash || "#overview").slice(1); page = TITLES[h0] ? h0 : "overview"; }
   compute(); render(); load();
   setInterval(tick, 1000);
 })();
