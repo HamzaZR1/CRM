@@ -1,0 +1,38 @@
+name: IGOUDAR RESEARCH 2027 price feed
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/research-feed.yml"
+      - "scripts/research-feed.mjs"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-feed
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build feed
+        run: node scripts/research-feed.mjs
+      - name: Commit feed
+        run: |
+          git config user.name "igoudar-feed-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/research-2027/feed.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update research 2027 price feed"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((i*5)); done
+          exit 1
