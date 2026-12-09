@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IGOUDAR RESEARCH 2027 — Picks Tracker</title>
+<meta name="description" content="Live performance of the IGOUDAR RESEARCH 2027 stock picks and Sharia-compliant ETFs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M18 46V18h6v28zM30 46V18h10a9 9 0 0 1 2 17.8L48 46h-7l-5.5-10H36v10zm6-16h4a3 3 0 0 0 0-6h-4z' fill='%23d4af37'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/HamzaZR1/CRM@561036b0073327a76a38c6c07bd6a1153a8915c7/public/research-2027/styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <a class="brand" href="#overview">
+      <span class="mark" aria-hidden="true">IR</span>
+      <span class="brand-txt"><b>IGOUDAR</b><small>RESEARCH <em>2027</em></small></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#overview" data-page="overview"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/></svg><span data-i18n="nav_overview">Overview</span></a>
+      <a href="#stocks" data-page="stocks"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8v4h2V3h-8v2h4l-6 6-4-4-7 7z"/></svg><span data-i18n="nav_stocks">Stock Picks</span></a>
+      <a href="#sectors" data-page="sectors"><svg viewBox="0 0 24 24"><path d="M11 2v20a10 10 0 0 1 0-20zm2 0v9h9a10 10 0 0 0-9-9zm0 11v9a10 10 0 0 0 9-9z"/></svg><span data-i18n="nav_sectors">Sectors</span></a>
+      <a href="#etfs" data-page="etfs"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 6.7 17.4A8 8 0 1 1 12 4a8 8 0 0 1 6.7 3.6A10 10 0 0 0 12 2zm5 5 1.2 2.6 2.8.3-2.1 1.9.6 2.8L17 13.2l-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z"/></svg><span data-i18n="nav_etfs">Sharia ETFs</span></a>
+      <a href="#tools" data-page="tools"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg><span data-i18n="nav_tools">Investor Tools</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="feed-state" id="feedState"><i></i><span>—</span></div>
+      <small data-i18n="disclaimer_short">For information only. Not investment advice.</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <button class="icon-btn menu" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+      <div class="top-title">
+        <h1 id="pageTitle">Overview</h1>
+        <p id="pageSub"></p>
+      </div>
+      <div class="top-actions">
+        <div class="mkt" id="mkt"><i></i><span>—</span></div>
+        <div class="upd" title="Prices from Google Finance">
+          <span id="updAt">—</span>
+          <small><span data-i18n="next_update">Next update</span> <b id="countdown">--:--</b></small>
+        </div>
+        <button class="icon-btn" id="refreshBtn" title="Refresh now" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M17.6 6.4A8 8 0 1 0 19.7 14h-2.1a6 6 0 1 1-1.4-6.2L13 11h7V4z"/></svg></button>
+        <button class="chip-btn" id="langBtn">عربي</button>
+        <button class="icon-btn" id="themeBtn" aria-label="Theme"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A5.5 5.5 0 0 1 13.4 3.1 9 9 0 0 0 12 3z"/></svg></button>
+        <button class="icon-btn" id="printBtn" title="Print / PDF" aria-label="Print"><svg viewBox="0 0 24 24"><path d="M6 2h12v5H6zm-2 7h16a2 2 0 0 1 2 2v6h-4v5H6v-5H2v-6a2 2 0 0 1 2-2zm4 8v3h8v-3z"/></svg></button>
+      </div>
+    </header>
+
+    <div class="ticker-tape" id="tape"><div class="tape-track" id="tapeTrack"></div></div>
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="page" id="page-overview"></section>
+    <section class="page" id="page-stocks" hidden></section>
+    <section class="page" id="page-sectors" hidden></section>
+    <section class="page" id="page-etfs" hidden></section>
+    <section class="page" id="page-tools" hidden></section>
+
+    <footer class="foot">
+      <div><b>IGOUDAR RESEARCH 2027</b> · <span data-i18n="foot_src">Prices: Google Finance (GOOGLEFINANCE), delayed up to 20 minutes. Returns are price returns in each stock's local currency, measured from the last close on or before the pick date.</span></div>
+      <div data-i18n="disclaimer">This dashboard is provided for information only and does not constitute investment advice. Past performance does not guarantee future results.</div>
+    </footer>
+  </main>
+</div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true">
+    <button class="icon-btn drawer-x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg></button>
+    <div id="drawerBody"></div>
+  </div>
+</aside>
+<div class="tip" id="tip" hidden></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ===== SETTINGS — paste your Google Sheet web-app URL (ends in /exec) between the quotes ===== */
+window.IGR_CONFIG = { BRAND: "IGOUDAR RESEARCH", EDITION: "2027", FEED_URL: "", PICK_DATE: "2026-12-05", REFRESH_MINUTES: 60 };
+</script>
+<script src="https://cdn.jsdelivr.net/gh/HamzaZR1/CRM@561036b0073327a76a38c6c07bd6a1153a8915c7/public/research-2027/picks.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/HamzaZR1/CRM@561036b0073327a76a38c6c07bd6a1153a8915c7/public/research-2027/app.js"></script>
+</body>
+</html>
